@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicken Biryani - KhaanaGhar</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Khaana<span>Ghar</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fas fa-bars" style="color:white"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="detail.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Restaurants</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Deals</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Track Order</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+        <div class="nav-city"><i class="fas fa-location-dot"></i> Karachi</div>
+        <a href="cart.html" class="nav-link nav-cart-btn">
+          <i class="fas fa-bag-shopping me-2"></i>Cart
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="breadcrumb-bar">
+  <div class="container">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+      <li class="breadcrumb-item"><a href="#">Biryani</a></li>
+      <li class="breadcrumb-item active">Chicken Biryani</li>
+    </ol>
+  </div>
+</div>
+
+<section class="detail-hero">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <!-- Image Column -->
+      <div class="col-lg-5">
+        <div class="detail-image-area">
+          <button class="wishlist-btn" id="wishBtn" onclick="toggleWish()"><i class="far fa-heart" id="wishIcon"></i></button>
+          <span class="food-emoji-big">🍛</span>
+        </div>
+        <!-- Trust badges -->
+        <div class="row g-3 mt-3">
+          <div class="col-4 text-center">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 8px">
+              <div style="font-size:24px">⭐</div>
+              <div style="font-size:16px;font-weight:800;color:white;margin-top:4px">4.9</div>
+              <div style="font-size:11px;color:var(--muted)">3.2k reviews</div>
+            </div>
+          </div>
+          <div class="col-4 text-center">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 8px">
+              <div style="font-size:24px">⏱</div>
+              <div style="font-size:16px;font-weight:800;color:white;margin-top:4px">30 min</div>
+              <div style="font-size:11px;color:var(--muted)">Delivery</div>
+            </div>
+          </div>
+          <div class="col-4 text-center">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 8px">
+              <div style="font-size:24px">🔥</div>
+              <div style="font-size:16px;font-weight:800;color:white;margin-top:4px">520</div>
+              <div style="font-size:11px;color:var(--muted)">Calories</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Column -->
+      <div class="col-lg-7">
+        <div class="detail-info">
+          <div class="restaurant-badge"><i class="fas fa-store"></i> Student Biryani &mdash; Karachi</div>
+          <h1 class="detail-title">Chicken Biryani</h1>
+          <p style="color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:20px">Aromatic dum-style biryani slow-cooked with tender chicken, fragrant basmati rice, caramelized onions, and a blend of 12 signature spices. A Karachi classic since 1983.</p>
+          <div class="detail-meta">
+            <span class="meta-chip rating"><i class="fas fa-star"></i> 4.9 (3.2k reviews)</span>
+            <span class="meta-chip time"><i class="fas fa-clock"></i> 30 min delivery</span>
+            <span class="meta-chip cal"><i class="fas fa-fire"></i> 520 calories</span>
+          </div>
+
+          <!-- Portion Size -->
+          <div class="subsection-title">Choose Portion</div>
+          <div class="size-grid">
+            <div class="size-opt" onclick="selectSize(this,380)">
+              <div class="size-icon">🥄</div>
+              <div class="size-name">Half</div>
+              <div class="size-price">Rs. 380</div>
+            </div>
+            <div class="size-opt active" onclick="selectSize(this,450)">
+              <div class="size-icon">🍛</div>
+              <div class="size-name">Full Plate</div>
+              <div class="size-price">Rs. 450</div>
+            </div>
+            <div class="size-opt" onclick="selectSize(this,750)">
+              <div class="size-icon">🪣</div>
+              <div class="size-name">Family (4)</div>
+              <div class="size-price">Rs. 750</div>
+            </div>
+          </div>
+
+          <!-- Extras -->
+          <div class="subsection-title">Add Extras</div>
+          <div class="extras-list">
+            <div class="extra-item selected" onclick="toggleExtra(this, 120)">
+              <div class="extra-emoji">🥩</div>
+              <div class="extra-details">
+                <div class="extra-name">Extra Chicken</div>
+                <div class="extra-desc">200g boneless, marinated</div>
+              </div>
+              <div class="extra-price">+Rs. 120</div>
+              <div class="extra-check">✓</div>
+            </div>
+            <div class="extra-item" onclick="toggleExtra(this, 40)">
+              <div class="extra-emoji">🥚</div>
+              <div class="extra-details">
+                <div class="extra-name">Boiled Egg</div>
+                <div class="extra-desc">2 pcs, masala sprinkled</div>
+              </div>
+              <div class="extra-price">+Rs. 40</div>
+              <div class="extra-check"></div>
+            </div>
+            <div class="extra-item" onclick="toggleExtra(this, 50)">
+              <div class="extra-emoji">🥗</div>
+              <div class="extra-details">
+                <div class="extra-name">Homemade Raita</div>
+                <div class="extra-desc">150ml, fresh yogurt with mint</div>
+              </div>
+              <div class="extra-price">+Rs. 50</div>
+              <div class="extra-check"></div>
+            </div>
+            <div class="extra-item" onclick="toggleExtra(this, 0)">
+              <div class="extra-emoji">🌶️</div>
+              <div class="extra-details">
+                <div class="extra-name">Karachi Style Spicy</div>
+                <div class="extra-desc">Extra masala, Karachi style</div>
+              </div>
+              <div class="extra-price" style="color:var(--green)">Free</div>
+              <div class="extra-check"></div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="cta-row">
+            <div class="qty-control">
+              <button class="qty-btn minus" onclick="changeQty(-1)">−</button>
+              <span class="qty-val" id="qtyVal">1</span>
+              <button class="qty-btn plus" onclick="changeQty(1)">+</button>
+            </div>
+            <button class="add-cart-btn" onclick="addAndGo()">
+              <span><i class="fas fa-bag-shopping me-2"></i>Add to Cart</span>
+              <span id="cartTotal">Rs. 570</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related Items -->
+<section class="related-section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <div class="section-label">You May Also Like</div>
+        <h2 class="section-title">More from Student Biryani</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6"><div class="food-card" onclick="window.location.href='detail.html'"><div class="food-img">🥩</div><div class="food-body"><div class="food-name2">Beef Nihari</div><div class="food-resto2"><i class="fas fa-store" style="color:var(--green)"></i> Waris Nihari</div><div class="food-footer2"><div class="food-price2">Rs. 550</div><button class="add-btn2" onclick="event.stopPropagation();quickAdd('Beef Nihari',550,'🥩','Waris Nihari')">+</button></div></div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="food-card" onclick="window.location.href='detail.html'"><div class="food-img">🫔</div><div class="food-body"><div class="food-name2">Chapli Kabab</div><div class="food-resto2"><i class="fas fa-store" style="color:var(--green)"></i> Peshawari Hut</div><div class="food-footer2"><div class="food-price2">Rs. 420</div><button class="add-btn2" onclick="event.stopPropagation();quickAdd('Chapli Kabab',420,'🫔','Peshawari Hut')">+</button></div></div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="food-card" onclick="window.location.href='detail.html'"><div class="food-img">🍲</div><div class="food-body"><div class="food-name2">Mutton Karahi</div><div class="food-resto2"><i class="fas fa-store" style="color:var(--green)"></i> Charsi Tikka</div><div class="food-footer2"><div class="food-price2">Rs. 900</div><button class="add-btn2" onclick="event.stopPropagation();quickAdd('Mutton Karahi',900,'🍲','Charsi Tikka')">+</button></div></div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="food-card" onclick="window.location.href='detail.html'"><div class="food-img">🍛</div><div class="food-body"><div class="food-name2">Hyderabadi Biryani</div><div class="food-resto2"><i class="fas fa-store" style="color:var(--green)"></i> Hyderabad House</div><div class="food-footer2"><div class="food-price2">Rs. 480</div><button class="add-btn2" onclick="event.stopPropagation();quickAdd('Hyderabadi Biryani',480,'🍛','Hyderabad House')">+</button></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4"><div class="footer-brand">KhaanaGhar</div><p class="footer-desc">Pakistan's favourite food delivery platform. Authentic taste, delivered fast across 50+ cities.</p><div class="social-links mt-4"><a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-btn"><i class="fab fa-instagram"></i></a><a href="#" class="social-btn"><i class="fab fa-twitter"></i></a><a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a></div></div>
+      <div class="col-lg-2 col-6"><div class="footer-title">Menu</div><a href="#" class="footer-link">Biryani</a><a href="#" class="footer-link">BBQ</a><a href="#" class="footer-link">Breakfast</a><a href="#" class="footer-link">Burgers</a><a href="#" class="footer-link">Mithai</a></div>
+      <div class="col-lg-2 col-6"><div class="footer-title">Cities</div><a href="#" class="footer-link">Karachi</a><a href="#" class="footer-link">Lahore</a><a href="#" class="footer-link">Islamabad</a><a href="#" class="footer-link">Peshawar</a><a href="#" class="footer-link">Multan</a></div>
+      <div class="col-lg-2 col-6"><div class="footer-title">Company</div><a href="#" class="footer-link">About Us</a><a href="#" class="footer-link">Careers</a><a href="#" class="footer-link">Partner</a><a href="#" class="footer-link">Blog</a><a href="#" class="footer-link">Press</a></div>
+      <div class="col-lg-2 col-6"><div class="footer-title">Support</div><a href="#" class="footer-link">Help Center</a><a href="#" class="footer-link">Track Order</a><a href="#" class="footer-link">Privacy Policy</a><a href="#" class="footer-link">Terms</a><a href="#" class="footer-link">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2025 KhaanaGhar — Made with ❤️ in Pakistan 🇵🇰</div><div class="footer-copy">EasyPaisa · JazzCash · Visa · Mastercard · COD</div></div>
+  </div>
+</footer>
+
+<div class="toast-container-custom" id="toastCont"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

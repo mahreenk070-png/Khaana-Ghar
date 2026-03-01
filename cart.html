@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart - KhaanaGhar</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Khaana<span>Ghar</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fas fa-bars" style="color:white"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="detail.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Restaurants</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Deals</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Track Order</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+        <div class="nav-city"><i class="fas fa-location-dot"></i> Karachi</div>
+        <a href="cart.html" class="nav-link nav-cart-btn active">
+          <i class="fas fa-bag-shopping me-2"></i>Cart
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1>🛒 Your Cart</h1>
+    <p>Review your items, apply promo codes, and checkout securely</p>
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+      <li class="breadcrumb-item active">Cart</li>
+    </ol>
+  </div>
+</div>
+
+<section class="cart-section">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Left: Cart Items -->
+      <div class="col-lg-7" id="cartItemsCol">
+        <!-- Injected by JS -->
+      </div>
+
+      <!-- Right: Summary -->
+      <div class="col-lg-5">
+        <div class="summary-card" id="summaryCard">
+          <div class="summary-title">Order Summary</div>
+          <div id="summaryBody">
+            <!-- Injected by JS -->
+          </div>
+          <div class="promo-wrap">
+            <input class="promo-input" placeholder="Promo code: EID30, KARACHI10" id="promoInput">
+            <button class="promo-apply" onclick="applyPromo()">Apply</button>
+          </div>
+          <p class="promo-hint"><i class="fas fa-tag"></i> Try EID30 for 30% off or KARACHI10 for 10% off</p>
+          <button class="checkout-btn" onclick="placeOrder()" id="checkoutBtn">
+            <span><i class="fas fa-lock me-2"></i>Secure Checkout</span>
+            <span id="checkoutTotal">Rs. 0</span>
+          </button>
+          <div class="payment-methods">
+            <span class="pay-badge">💰 Cash on Delivery</span>
+            <span class="pay-badge">📱 EasyPaisa</span>
+            <span class="pay-badge">📲 JazzCash</span>
+            <span class="pay-badge">💳 Visa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4"><div class="footer-brand">KhaanaGhar</div><p class="footer-desc">Pakistan's favourite food delivery platform. Authentic taste, delivered fast across 50+ cities.</p><div class="social-links mt-4"><a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-btn"><i class="fab fa-instagram"></i></a><a href="#" class="social-btn"><i class="fab fa-twitter"></i></a><a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a></div></div>
+      <div class="col-lg-2 col-6"><div class="footer-title">Menu</div><a href="#" class="footer-link">Biryani</a><a href="#" class="footer-link">BBQ</a><a href="#" class="footer-link">Breakfast</a><a href="#" class="footer-link">Burgers</a><a href="#" class="footer-link">Mithai</a></div>
+      <div class="col-lg-2 col-6"><div class="footer-title">Cities</div><a href="#" class="footer-link">Karachi</a><a href="#" class="footer-link">Lahore</a><a href="#" class="footer-link">Islamabad</a><a href="#" class="footer-link">Peshawar</a><a href="#" class="footer-link">Multan</a></div>
+      <div class="col-lg-2 col-6"><div class="footer-title">Company</div><a href="#" class="footer-link">About Us</a><a href="#" class="footer-link">Careers</a><a href="#" class="footer-link">Partner</a><a href="#" class="footer-link">Blog</a><a href="#" class="footer-link">Press</a></div>
+      <div class="col-lg-2 col-6"><div class="footer-title">Support</div><a href="#" class="footer-link">Help Center</a><a href="#" class="footer-link">Track Order</a><a href="#" class="footer-link">Privacy</a><a href="#" class="footer-link">Terms</a><a href="#" class="footer-link">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2025 KhaanaGhar — Made with ❤️ in Pakistan 🇵🇰</div><div class="footer-copy">EasyPaisa · JazzCash · Visa · Mastercard · COD</div></div>
+  </div>
+</footer>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="success-modal">
+    <div class="success-emoji">🎉</div>
+    <div class="success-title">Order Placed!</div>
+    <div class="success-desc">Your delicious Pakistani food is being prepared with love. Sit back and relax!</div>
+    <div class="success-track"><i class="fas fa-motorcycle me-2"></i> Estimated delivery: <strong>30–40 minutes</strong> to Karachi</div>
+    <button class="success-btn" onclick="goHome()">Back to Home</button>
+  </div>
+</div>
+
+<div class="toast-container-custom" id="toastCont"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="script.js">
+
+</script>
+</body>
+</html>
